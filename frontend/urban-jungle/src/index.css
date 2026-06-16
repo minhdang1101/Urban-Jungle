@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn {
+    @apply px-6 py-2 rounded-lg font-bold transition-all duration-300 transform hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary-dark shadow-lg shadow-green-200;
+  }
+  
+  .btn-outline {
+    @apply bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:text-gray-900;
+  }
+
+  .btn-danger {
+    @apply text-red-500 hover:text-red-700 hover:bg-red-50;
+  }
+
+  .btn-icon {
+    @apply p-2 rounded-full transition-colors;
+  }
+
+  .card {
+     @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300;
+  }
+
+  .section-title {
+    @apply text-3xl font-bold text-dark mb-2;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all;
+  }
+  
+  .badge {
+    @apply px-2 py-0.5 rounded-full text-xs font-bold;
+  }
+}
