@@ -5,6 +5,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import nprogress from 'nprogress';
 import 'nprogress/nprogress.css';
 import AIChatBot from './components/ChatBoxAI/ChatBoxAI';
+import ShopChatBox from './components/ShopChatBox/ShopChatBox';
 import { ToastProvider } from './context/ToastContext';
 import { CartProvider } from './context/CartContext';
 nprogress.configure({ showSpinner: false, speed: 500 });
@@ -48,7 +49,12 @@ function App() {
     <ToastProvider>
       <CartProvider>
         <Suspense fallback={<LoadingScreen />}>
-          {!isChatHidden && <AIChatBot />}
+          {!isChatHidden && (
+            <>
+              <AIChatBot />
+              <ShopChatBox />
+            </>
+          )}
           <AnimatePresence mode="wait">
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={<Home />} />

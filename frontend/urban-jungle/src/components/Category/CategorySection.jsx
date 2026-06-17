@@ -1,8 +1,8 @@
 import React, { useRef } from 'react';
+import { ArrowLeft, Leaf } from 'lucide-react';
 import ProductCard from '../Card/ProductCard';
-import { ChevronLeft } from 'lucide-react';
 
-const CategorySection = ({ category, products, addToCart }) => {
+const CategorySection = ({ category, products }) => {
   const scrollRef = useRef(null);
 
   const handleScrollToStart = () => {
@@ -12,38 +12,49 @@ const CategorySection = ({ category, products, addToCart }) => {
   };
 
   return (
-    <div className="mb-10 relative">
-      <div className="flex items-center justify-between mb-6 px-2 py-8">
-        <h2 className="text-2xl font-bold">{category}</h2>
+    <section className="relative mb-12">
+      <div className="mb-6 flex items-center justify-between gap-4 px-1">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full bg-lime-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-secondary">
+            <Leaf size={13} />
+            Collection
+          </div>
+          <h2 className="mt-3 text-2xl font-bold text-dark">{category}</h2>
+          <p className="mt-1 text-sm text-gray-500">{products.length} product{products.length === 1 ? '' : 's'} in this category</p>
+        </div>
+
         <button
+          type="button"
           onClick={handleScrollToStart}
-          className="flex items-center gap-2 text-sm text-[#8BC34A] hover:text-[#7cb342] font-semibold transition-colors cursor-pointer border px-3 py-1 rounded-full hover:bg-gray-50"
+          className="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-secondary transition hover:bg-gray-50"
         >
-          <ChevronLeft size={16} />
-          Back to Start
+          <ArrowLeft size={16} />
+          Back to start
         </button>
       </div>
+
       <div
         ref={scrollRef}
-        className="flex overflow-x-auto scrollbar-hide space-x-6 pb-4 relative"
+        className="flex gap-6 overflow-x-auto pb-4"
         style={{
           scrollbarWidth: 'none',
           msOverflowStyle: 'none',
-          scrollBehavior: 'smooth'
+          scrollBehavior: 'smooth',
         }}
       >
         {products.map((product) => (
-          <div key={product._id} className="flex-shrink-0 w-80">
-            <ProductCard product={product} addToCart={addToCart} />
+          <div key={product._id} className="w-[19.5rem] flex-shrink-0">
+            <ProductCard product={product} />
           </div>
         ))}
       </div>
+
       <style>{`
         .scrollbar-hide::-webkit-scrollbar {
           display: none;
         }
       `}</style>
-    </div>
+    </section>
   );
 };
 

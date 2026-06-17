@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import authService from '../services/authService';
-import { useNavigate } from 'react-router-dom';
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -14,7 +13,7 @@ export const AuthProvider = ({ children }) => {
                 const token = localStorage.getItem('token');
                 if (token) {
                     const res = await authService.getCurrentUser();
-                    if (res && res.data) {
+                    if (res?.data) {
                         setUser(res.data);
                     }
                 }
@@ -34,7 +33,7 @@ export const AuthProvider = ({ children }) => {
 
     const login = async (email, password) => {
         const res = await authService.login(email, password);
-        if (res.data && res.data.accessToken) {
+        if (res?.data?.accessToken) {
             localStorage.setItem('token', res.data.accessToken);
             setUser(res.data.user || { email });
         }
@@ -55,7 +54,7 @@ export const AuthProvider = ({ children }) => {
 
     const googleLogin = async (token) => {
         const res = await authService.googleLogin(token);
-        if (res.data && res.data.accessToken) {
+        if (res?.data?.accessToken) {
             localStorage.setItem('token', res.data.accessToken);
             setUser(res.data.user || { token });
         }
@@ -64,7 +63,7 @@ export const AuthProvider = ({ children }) => {
 
     const facebookLogin = async (accessToken, userID) => {
         const res = await authService.facebookLogin(accessToken, userID);
-        if (res.data && res.data.accessToken) {
+        if (res?.data?.accessToken) {
             localStorage.setItem('token', res.data.accessToken);
             setUser(res.data.user || { accessToken });
         }

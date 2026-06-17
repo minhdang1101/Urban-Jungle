@@ -1,13 +1,22 @@
 const express = require('express');
 const { verifyToken } = require('../middleware/authMiddleware');
+const { createRateLimiter } = require('../middleware/rateLimitMiddleware');
+const { validateLoginInput, validateRegisterInput } = require('../middleware/validationMiddleware');
 const router = express.Router();
 const authController = require('../controllers/authController');
-router.post('/google-login', authController.googleLogin);
-router.post('/facebook-login', authController.facebookLogin);
-router.post('/login', authController.login);
-router.post('/refresh', authController.refresh);
+
+const authRateLimiter = createRateLimiter({
+    windowMs: 15 * 60 * 1000,
+    maxRequests: 10,
+    message: 'Too many authentication attempts, please try again in a few minutes.',
+});
+
+router.post('/google-login', authRateLimiter, authController.googleLogin);
+router.post('/facebook-login', authRateLimiter, authController.facebookLogin);
+router.post('/login', authRateLimiter, validateLoginInput, authController.login);
+router.post('/refresh', authRateLimiter, authController.refresh);
 router.post('/logout', authController.logout);
-router.post('/register', authController.register);
+router.post('/register', authRateLimiter, validateRegisterInput, authController.register);
 router.get('/me', verifyToken, authController.getMe);
 const upload = require('../middleware/uploadMiddleware');
 

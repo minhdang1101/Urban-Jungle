@@ -3,15 +3,32 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-light text-dark font-poppins antialiased;
+    background-image:
+      radial-gradient(circle at top left, rgba(143, 188, 55, 0.14), transparent 24rem),
+      linear-gradient(180deg, #f9fbf6 0%, #f4f7ef 100%);
+  }
+
+  ::selection {
+    background-color: rgba(106, 151, 57, 0.2);
+  }
+}
+
 @layer components {
   .btn {
     @apply px-6 py-2 rounded-lg font-bold transition-all duration-300 transform hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
   }
-  
+
   .btn-primary {
     @apply bg-primary text-white hover:bg-primary-dark shadow-lg shadow-green-200;
   }
-  
+
   .btn-outline {
     @apply bg-white text-gray-700 border border-gray-200 hover:bg-gray-50 hover:text-gray-900;
   }
@@ -25,7 +42,7 @@
   }
 
   .card {
-     @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300;
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300;
   }
 
   .section-title {
@@ -35,8 +52,12 @@
   .input-field {
     @apply w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all;
   }
-  
+
   .badge {
     @apply px-2 py-0.5 rounded-full text-xs font-bold;
+  }
+
+  .surface-panel {
+    @apply rounded-2xl border border-white/70 bg-white/90 shadow-[0_20px_60px_-30px_rgba(42,67,25,0.35)] backdrop-blur-sm;
   }
 }

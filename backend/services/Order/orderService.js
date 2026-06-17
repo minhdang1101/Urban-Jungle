@@ -1,28 +1,27 @@
 const Order = require('../../models/Order');
 
 const createOrder = async (orderData) => {
-    const order = await Order.create(orderData);
-    return order;
+    return Order.create(orderData);
 };
 
 const getAllOrders = async () => {
-    return await Order.find().populate('user', 'full_name email');
+    return Order.find().populate('user', 'full_name email');
 };
 
 const getOrderById = async (id) => {
-    return await Order.findById(id);
+    return Order.findById(id).populate('user', 'full_name email');
 };
 
 const getOrdersByUser = async (userId) => {
-    return await Order.find({ user: userId }).sort({ createdAt: -1 });
+    return Order.find({ user: userId }).sort({ createdAt: -1 });
 };
 
 const updateOrder = async (id, updateData) => {
-    return await Order.findByIdAndUpdate(id, updateData, { new: true });
+    return Order.findByIdAndUpdate(id, updateData, { new: true });
 };
 
 const deleteOrder = async (id) => {
-    return await Order.findByIdAndDelete(id);
+    return Order.findByIdAndDelete(id);
 };
 
 module.exports = {
@@ -31,5 +30,5 @@ module.exports = {
     getOrdersByUser,
     getOrderById,
     updateOrder,
-    deleteOrder
+    deleteOrder,
 };
